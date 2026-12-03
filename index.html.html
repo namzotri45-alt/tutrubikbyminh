@@ -1,0 +1,277 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Giải Rubik Siêu Dễ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--fg:#151a2b;--mut:#58607a;--line:#d9deea;--acc:#2f4fe0;--on:#fff;--tip:#fff5cc;--body:#12141c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e111c;--card:#171b2a;--fg:#eceffa;--mut:#9ea7c3;--line:#2a3047;--acc:#8ea2ff;--on:#0e111c;--tip:#332d12;--body:#05060a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e111c;--card:#171b2a;--fg:#eceffa;--mut:#9ea7c3;--line:#2a3047;--acc:#8ea2ff;--on:#0e111c;--tip:#332d12;--body:#05060a;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 68px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:720px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:9}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+nav a{flex:none;display:flex;gap:6px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-decoration:none;font-size:14px}
+a{color:var(--acc)} h1,h2{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,8vw,3.4rem)} h2{font-size:1.8rem}
+header{padding-block:32px 8px}
+.stripe{display:flex;gap:5px;margin-bottom:14px}.stripe i{width:22px;height:22px;border-radius:5px}
+.index{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.index a{display:flex;gap:12px;height:100%;box-sizing:border-box;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--fg);font-weight:600}
+.index a>b{color:var(--acc);font-size:1.3rem}.index small{display:block;font-weight:400;color:var(--mut)}
+section{padding-block:32px;border-top:1px solid var(--line);margin-top:24px}
+.step{margin:0;color:var(--acc);font-weight:600}.goal{color:var(--mut);margin-top:4px}
+code{font:600 .95em ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.tip{background:var(--tip);border-radius:10px;padding:12px 14px}
+.player{margin:16px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:center;min-width:0}
+figcaption{font-weight:600}.cube svg{width:min(240px,100%);height:auto}
+.moves{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font:600 14px ui-monospace,Menlo,monospace}
+.moves span,#keys button[data-m]{position:relative;display:flex;flex-direction:column;align-items:center;width:60px;padding:3px 0;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--fg)}.moves .now{background:color-mix(in srgb,var(--acc) 25%,transparent)}.moves img,#keys img{pointer-events:none}.moves em{position:absolute;right:3px;top:2px;font-style:normal;font-size:12px}
+.moves .done{opacity:.4}
+.say{min-height:3.3em;margin:8px 0;color:var(--mut)}
+.ctl,.keys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button{font:600 15px inherit;font-family:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--on)}button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:13px}
+.shapes>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.top{display:grid;grid-template-columns:repeat(3,24px);gap:3px;padding:5px;background:var(--body);border-radius:8px}
+.top i{height:24px;border-radius:4px;background:#6b7080}.top i.on{background:#ffd500}
+table{width:100%;border-collapse:collapse}td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.pn{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:0}
+footer{padding-block:24px;color:var(--mut)}
+.wrap{max-width:860px}
+
+nav .wrap{position:relative;scrollbar-width:none}nav a{transition:.2s}nav a.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#bar{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#ffd500,#ff7a00,#d7263d,#1666d8,#00a65a);transform-origin:left;transform:scaleX(0)}
+h1{font-size:clamp(2.5rem,9vw,4.2rem);text-transform:uppercase;line-height:1.15}h1 em{display:block;font-style:normal;color:var(--acc)}
+h2{font-size:2rem;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center;gap:8px}.hero>div{min-width:0}
+.go{display:inline-block;padding:12px 22px;border-radius:12px;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none;transition:transform .2s}
+.go:hover{transform:translateY(-3px)}
+.index a{transition:transform .2s,border-color .2s}.index a:hover{transform:translateY(-4px);border-color:var(--acc)}
+.player,.index a{background:color-mix(in srgb,var(--card) 82%,transparent);box-shadow:none}
+button{transition:transform .15s}button:hover{transform:translateY(-2px)}button:active{transform:scale(.95)}
+.cube{--u:44px;display:flex;justify-content:center}.cube.big{--u:60px}
+.stage{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);max-width:100%;display:flex;align-items:center;justify-content:center;perspective:900px;touch-action:pan-y;cursor:grab;user-select:none}
+.body3d{position:relative;width:0;height:0;transform-style:preserve-3d}.body3d.smooth{transition:transform .6s}
+.f{position:absolute;width:var(--u);height:var(--u);left:calc(var(--u)*-.5);top:calc(var(--u)*-.5);background:var(--body);backface-visibility:hidden}
+.f i{position:absolute;inset:6%;border-radius:18%}
+.note{font-size:14px;color:var(--mut)}.check{margin:8px 0;padding:10px;border-radius:10px;font-weight:600;background:var(--tip);min-height:3.3em}
+.check.ok,.loop .ok{background:#0b7a45;color:#fff}.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.loop p{margin:0;padding:12px;border-radius:10px;background:var(--tip)}.loop b{display:block}
+[data-groups]:not([data-shape]) .f[data-k="1,1,1|0,1,0"] i{box-shadow:inset 0 0 0 5px #e0002a,inset 0 0 0 7px #fff}
+.stage.done .f i{box-shadow:inset 0 0 0 40px rgba(18,20,28,.6)}.stage.done .f.lit i{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #00e5ff}
+.aim{margin:12px 0;padding:12px;text-align:center;border:2px dashed var(--line);border-radius:14px}.aim img{display:block;margin:auto}.aim figcaption{font-size:14px}
+.index a{align-items:center}.index img{flex:none}
+div.check{display:flex;gap:12px;align-items:center;justify-content:center}div.check>span:last-child{min-width:0}
+.phase{margin:4px 0;font-weight:600;color:var(--acc)}
+@media (max-width:420px){.cube{--u:40px}.cube.big{--u:50px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<nav aria-label="Mục lục"><i id="bar" aria-hidden="true"></i><div class="wrap"><a href="#top">Mục lục</a><a href="#coban">Làm quen</a><a href="#kyhieu">Ký hiệu</a><a href="#b1"><b>1</b>Chữ thập trắng</a><a href="#b2"><b>2</b>Góc trắng</a><a href="#b3"><b>3</b>Tầng giữa</a><a href="#b4"><b>4</b>Chữ thập vàng</a><a href="#b5"><b>5</b>Khớp cạnh vàng</a><a href="#b6"><b>6</b>Đúng chỗ góc vàng</a><a href="#b7"><b>7</b>Lật góc vàng</a><a href="#congthuc">Công thức</a></div></nav>
+<main class="wrap">
+<header id="top"><div class="hero"><div><div class="stripe" aria-hidden="true"><i style="background:#ffd500"></i><i style="background:#00a65a"></i><i style="background:#ff7a00"></i><i style="background:#1666d8"></i><i style="background:#d7263d"></i><i style="background:#ffffff;border:1px solid var(--line)"></i></div><h1>Giải Rubik <em>Siêu Dễ</em></h1>
+<p>Cách giải khối 3×3 theo từng tầng cho người mới. Đi lần lượt 7 bước, bước nào cũng có khối Rubik bấm xem được. Mỗi lượt xoay đều có hình mũi tên minh hoạ.</p><p><a class="go" href="#coban">Bắt đầu học →</a></p></div><div class="cube big" id="herocube"></div></div>
+<ul class="index"><li><a href="#b1"><img data-aim="b1" width="56" height="55" alt=""><b>1</b><span>Chữ thập trắng<small>Đáy có dấu cộng trắng, màu cạnh khớp tâm bên</small></span></a></li><li><a href="#b2"><img data-aim="b2" width="56" height="55" alt=""><b>2</b><span>Góc trắng<small>Xong nguyên tầng đáy</small></span></a></li><li><a href="#b3"><img data-aim="b3" width="56" height="55" alt=""><b>3</b><span>Tầng giữa<small>Hai tầng dưới hoàn chỉnh</small></span></a></li><li><a href="#b4"><img data-aim="b4" width="56" height="55" alt=""><b>4</b><span>Chữ thập vàng<small>Mặt trên có dấu cộng vàng</small></span></a></li><li><a href="#b5"><img data-aim="b5" width="56" height="55" alt=""><b>5</b><span>Khớp cạnh vàng<small>Màu hông của 4 cạnh trên trùng tâm</small></span></a></li><li><a href="#b6"><img data-aim="b6" width="56" height="55" alt=""><b>6</b><span>Đúng chỗ góc vàng<small>4 góc về đúng vị trí, có thể còn bị lật</small></span></a></li><li><a href="#b7"><img data-aim="b7" width="56" height="55" alt=""><b>7</b><span>Lật góc vàng<small>Giải xong cả khối</small></span></a></li></ul></header>
+<section id="coban"><h2>Làm quen khối Rubik</h2><ul>
+<li><b>Viên tâm</b> (1 màu) không đổi chỗ. Tâm màu gì thì cả mặt đó sẽ là màu đó.</li>
+<li><b>Viên cạnh</b> có 2 màu. <b>Viên góc</b> có 3 màu.</li>
+<li>Kéo trên khối Rubik để xoay góc nhìn. Trang này cầm <b>vàng ở trên, trắng ở đáy, xanh lá phía trước</b>, khi đó cam ở bên phải.</li></ul>
+<p class="pn"><a href="#kyhieu">Tiếp: đọc ký hiệu →</a></p></section>
+<section id="kyhieu"><h2>Đọc ký hiệu</h2>
+<p><code>R</code> phải, <code>L</code> trái, <code>U</code> trên, <code>D</code> đáy, <code>F</code> trước. Chữ đứng một mình là xoay mặt đó 1/4 vòng theo chiều kim đồng hồ, <b>tính khi nhìn thẳng vào mặt đó</b>. Có dấu <code>'</code> là xoay ngược lại. Có số <code>2</code> là xoay 2 lần.</p>
+<div class="player"><div class="cube" id="freecube"></div><p class="say" id="freesay" aria-live="polite">Bấm thử một ký hiệu.</p><div class="keys" id="keys"><button type="button" data-m="R">R</button><button type="button" data-m="R'">R'</button><button type="button" data-m="L">L</button><button type="button" data-m="L'">L'</button><button type="button" data-m="U">U</button><button type="button" data-m="U'">U'</button><button type="button" data-m="D">D</button><button type="button" data-m="D'">D'</button><button type="button" data-m="F">F</button><button type="button" data-m="F'">F'</button><button type="button" id="freereset">Làm lại</button></div></div>
+<p class="pn"><a href="#b1">Bắt đầu bước 1 →</a></p></section>
+<section id="b1"><p class="step">Bước 1 / 7</p><h2>Chữ thập trắng</h2><p class="goal">Mục tiêu: Đáy có dấu cộng trắng, màu cạnh khớp tâm bên</p><figure class="aim"><img data-aim="b1" width="170" height="167" alt="Hình khối khi xong bước 1"><figcaption>Hình đã lật cho mặt đáy trắng lên trên</figcaption></figure><ol><li>Để <b>tâm vàng ở trên</b>.</li><li>Đưa 4 <b>viên cạnh</b> (viên 2 màu) có màu trắng lên quanh tâm vàng, mặt trắng ngửa lên. Hình này gọi là <b>hoa cúc</b>. Bước này cứ xoay tự do.</li><li>Xoay tầng trên (U) cho màu bên hông của một cạnh <b>trùng với tâm</b> ngay dưới nó.</li><li>Xoay mặt đó 2 lần (<code>F2</code>). Cạnh trắng xuống đáy.</li><li>Làm đủ 4 cạnh.</li></ol><p class="tip"><b>Mẹo:</b> trước khi đưa thêm cạnh trắng lên, xoay U để chỗ sắp đến đang trống, kẻo đẩy mất cánh hoa đã có.</p><figure class="player" data-alg="F2" data-show="s1">
+<figcaption>Hạ một cánh hoa xuống đáy (mặt trắng nằm dưới nên bị khuất)</figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><p class="pn"><a href="#kyhieu">← Ký hiệu</a><a href="#top">Lên đầu</a><a href="#b2">Bước 2 →</a></p></section><section id="b2"><p class="step">Bước 2 / 7</p><h2>Góc trắng</h2><p class="goal">Mục tiêu: Xong nguyên tầng đáy</p><figure class="aim"><img data-aim="b2" width="170" height="167" alt="Hình khối khi xong bước 2"><figcaption>Hình đã lật cho mặt đáy trắng lên trên</figcaption></figure><ol><li>Giữ <b>trắng ở đáy</b> từ giờ đến hết.</li><li>Tìm một <b>viên góc</b> (3 màu) có màu trắng ở tầng trên.</li><li>Xem 2 màu còn lại. Xoay U và xoay cả khối để góc nằm ở <b>trên, trước, phải</b>, ngay trên chỗ của nó (giữa 2 tâm cùng màu).</li><li>Lặp <code>R U R' U'</code> đến khi góc xuống đúng chỗ, trắng nằm dưới. Tối đa 5 lần.</li></ol><p class="tip"><b>Góc kẹt sai ở tầng đáy?</b> Đặt nó ở trước phải, làm công thức 1 lần để đẩy nó lên trên.</p><figure class="player" data-alg="R U R' U'" data-show="s2">
+<figcaption>Một trường hợp chỉ cần làm 1 lần</figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><p class="pn"><a href="#b1">← Bước 1</a><a href="#top">Lên đầu</a><a href="#b3">Bước 3 →</a></p></section><section id="b3"><p class="step">Bước 3 / 7</p><h2>Tầng giữa</h2><p class="goal">Mục tiêu: Hai tầng dưới hoàn chỉnh</p><figure class="aim"><img data-aim="b3" width="170" height="167" alt="Hình khối khi xong bước 3"><figcaption>Xong bước này, khối sẽ như hình</figcaption></figure><ol><li>Tìm ở tầng trên một viên cạnh <b>không có màu vàng</b>.</li><li>Xoay U cho màu mặt trước của nó trùng tâm bên dưới (tạo chữ T ngược). Xoay cả khối để mặt đó hướng về bạn.</li><li>Nhìn màu mặt trên của cạnh. Nó giống tâm <b>bên phải</b> thì dùng công thức phải, giống tâm <b>bên trái</b> thì dùng công thức trái.</li></ol><p class="tip"><b>Cạnh nằm sai trong tầng giữa?</b> Làm công thức phải 1 lần để lôi nó lên, rồi xếp lại.</p><div class="two"><figure class="player" data-alg="U R U' R' U' F' U F" data-show="s3">
+<figcaption>Đưa cạnh sang phải</figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><figure class="player" data-alg="U' L' U L U F U' F'" data-show="s3">
+<figcaption>Đưa cạnh sang trái</figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure></div><p class="pn"><a href="#b2">← Bước 2</a><a href="#top">Lên đầu</a><a href="#b4">Bước 4 →</a></p></section><section id="b4"><p class="step">Bước 4 / 7</p><h2>Chữ thập vàng</h2><p class="goal">Mục tiêu: Mặt trên có dấu cộng vàng</p><figure class="aim"><img data-aim="b4" width="170" height="167" alt="Hình khối khi xong bước 4"><figcaption>Xong bước này, khối sẽ như hình</figcaption></figure><p>Chỉ nhìn <b>tâm và 4 cạnh</b> trên mặt vàng, bỏ qua 4 góc. Xem mình đang có hình nào:</p>
+<div class="shapes"><div><span class="top"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>Dấu chấm</b>Làm 3 lần</div><div><span class="top"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>Chữ L</b>Làm 2 lần</div><div><span class="top"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><b>Đường thẳng</b>Làm 1 lần</div></div>
+<p>Công thức dùng chung cho cả ba: <code>F R U R' U' F'</code></p>
+<ol><li><b>Đường thẳng:</b> xoay U cho đường nằm ngang, làm 1 lần là ra dấu cộng.</li>
+<li><b>Chữ L:</b> xoay U cho hai cánh chỉ ra <b>sau</b> và <b>trái</b>. Làm lần 1 ra đường thẳng nằm ngang, làm lần 2 ra dấu cộng.</li>
+<li><b>Dấu chấm:</b> làm lần 1 (hướng nào cũng được) ra chữ L. Xoay U cho chữ L ra sau và trái. Làm lần 2 ra đường thẳng, lần 3 ra dấu cộng.</li></ol><p class="tip">Sau mỗi lần làm, nhìn lại mặt vàng rồi xoay U cho đúng hướng mới làm tiếp. Có dấu cộng sẵn thì bỏ qua bước này.</p><div class="two"><figure class="player" data-shape="1" data-groups="6|Công thức|6" data-alg="F R U R' U' F'" data-show="s4">
+<figcaption>Đang là đường thẳng: làm 1 lần</figcaption><div class="cube"></div><div class="check" role="status"></div><p class="phase"></p><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><figure class="player" data-shape="1" data-groups="6|Lần 1 trên 2|6;6|Lần 2 trên 2|6" data-alg="F R U R' U' F' F R U R' U' F'" data-show="s4">
+<figcaption>Đang là chữ L: làm 2 lần</figcaption><div class="cube"></div><div class="check" role="status"></div><p class="phase"></p><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><figure class="player" data-shape="1" data-groups="6|Lần 1 trên 3|6;1|Xoay tầng trên 2 lần cho chữ L ra sau và trái|1;6|Lần 2 trên 3|6;6|Lần 3 trên 3|6" data-alg="F R U R' U' F' U2 F R U R' U' F' F R U R' U' F'" data-show="s4">
+<figcaption>Đang là dấu chấm: làm 3 lần</figcaption><div class="cube"></div><div class="check" role="status"></div><p class="phase"></p><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure></div><p class="pn"><a href="#b3">← Bước 3</a><a href="#top">Lên đầu</a><a href="#b5">Bước 5 →</a></p></section><section id="b5"><p class="step">Bước 5 / 7</p><h2>Khớp cạnh vàng</h2><p class="goal">Mục tiêu: Màu hông của 4 cạnh trên trùng tâm</p><figure class="aim"><img data-aim="b5" width="170" height="167" alt="Hình khối khi xong bước 5"><figcaption>Xong bước này, khối sẽ như hình</figcaption></figure><ol><li>Xoay U đến khi có <b>ít nhất 2 cạnh</b> trùng màu tâm bên hông.</li><li>Cả 4 cạnh trùng: qua bước 6.</li><li>2 cạnh trùng nằm <b>kề nhau</b>: cầm sao cho chúng ở <b>phía sau và bên phải</b>, làm công thức.</li><li>2 cạnh trùng <b>đối diện nhau</b>: làm công thức 1 lần, rồi quay lại dòng đầu.</li></ol><p class="tip">Công thức này đổi chỗ cạnh phía trước với cạnh bên trái.</p><figure class="player" data-alg="R U R' U R U2 R' U" data-show="s5">
+<figcaption>Đổi cạnh trước và cạnh trái</figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><p class="pn"><a href="#b4">← Bước 4</a><a href="#top">Lên đầu</a><a href="#b6">Bước 6 →</a></p></section><section id="b6"><p class="step">Bước 6 / 7</p><h2>Đúng chỗ góc vàng</h2><p class="goal">Mục tiêu: 4 góc về đúng vị trí, có thể còn bị lật</p><figure class="aim"><img data-aim="b6" width="170" height="167" alt="Hình khối khi xong bước 6"><figcaption>Xong bước này, khối sẽ như hình</figcaption></figure><ol><li>Một góc <b>đúng chỗ</b> khi 3 màu của nó trùng 3 tâm xung quanh, dù đang bị xoay lệch.</li><li>Tìm 1 góc đúng chỗ, đặt nó ở <b>trên, trước, phải</b>.</li><li>Làm công thức. Chưa đúng hết thì làm thêm lần nữa.</li><li>Không góc nào đúng chỗ: làm công thức 1 lần ở hướng bất kỳ, sẽ có 1 góc đúng.</li></ol><p class="tip">Công thức giữ nguyên chỗ góc trước phải và đổi vòng 3 góc còn lại.</p><figure class="player" data-alg="U R U' L' U R' U' L" data-show="s7">
+<figcaption>Đưa 3 góc còn lại về chỗ</figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><p class="pn"><a href="#b5">← Bước 5</a><a href="#top">Lên đầu</a><a href="#b7">Bước 7 →</a></p></section><section id="b7"><p class="step">Bước 7 / 7</p><h2>Lật góc vàng</h2><p class="goal">Mục tiêu: Giải xong cả khối</p><figure class="aim"><img data-aim="b7" width="170" height="167" alt="Hình khối khi xong bước 7"><figcaption>Xong bước này, khối sẽ như hình</figcaption></figure><ol><li>Giữ vàng ở trên. Đặt một góc chưa ngửa vàng vào <b>trên, trước, phải</b> (ô khoanh đỏ ở hình dưới).</li>
+<li>Làm đủ 4 lượt <code>R' D' R D</code>, rồi <b>nhìn ô khoanh đỏ</b>.</li></ol>
+<div class="loop"><p><b>✘ Chưa vàng</b>Làm lại 4 lượt đó.</p><p class="ok"><b>✔ Vàng rồi</b>Chỉ xoay U, đưa góc chưa vàng khác vào ô đó, rồi lại làm 4 lượt.</p></div>
+<p>Hết góc chưa vàng thì xoay U cho khớp là xong.</p><p class="tip"><b>Đừng hoảng:</b> giữa chừng hai tầng dưới sẽ trông như bị phá. Cứ làm đủ, góc cuối xong là mọi thứ tự về chỗ.</p><figure class="player" data-groups="8|Góc thứ nhất|4;1|Đổi góc: chỉ xoay tầng trên|1;16|Góc thứ hai|4;1|Xoay tầng trên cho khớp|1" data-alg="R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'" data-show="s7">
+<figcaption>Ví dụ: có 2 góc bị lật</figcaption><div class="cube"></div><p class="check" role="status"></p><p class="phase"></p><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><p class="pn"><a href="#b6">← Bước 6</a><a href="#top">Lên đầu</a><a href="#congthuc">Bảng công thức →</a></p></section>
+<section id="congthuc"><h2>Bảng công thức</h2><p>Dưới mỗi chữ có hình khối 3D: <b>lớp màu vàng cam</b> là lớp cần xoay, <b>mũi tên đỏ</b> chỉ hướng xoay. Không cần đọc chữ, cứ làm theo hình từ trái sang phải.</p><div class="two"><figure class="player" data-alg="R U R' U'" data-show="s2">
+<figcaption>Góc trắng <a href="#b2">(bước 2)</a></figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><figure class="player" data-alg="U R U' R' U' F' U F" data-show="s3">
+<figcaption>Cạnh sang phải <a href="#b3">(bước 3)</a></figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><figure class="player" data-alg="U' L' U L U F U' F'" data-show="s3">
+<figcaption>Cạnh sang trái <a href="#b3">(bước 3)</a></figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><figure class="player" data-alg="F R U R' U' F'" data-show="s4">
+<figcaption>Chữ thập vàng <a href="#b4">(bước 4)</a></figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><figure class="player" data-alg="R U R' U R U2 R' U" data-show="s5">
+<figcaption>Khớp cạnh vàng <a href="#b5">(bước 5)</a></figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><figure class="player" data-alg="U R U' L' U R' U' L" data-show="s7">
+<figcaption>Đúng chỗ góc <a href="#b6">(bước 6)</a></figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure><figure class="player" data-from="solved" data-alg="R' D' R D" data-show="all">
+<figcaption>Lật góc <a href="#b7">(bước 7)</a></figcaption><div class="cube"></div><div class="moves"></div><p class="say" aria-live="polite"></p>
+<p class="note">Đây là 1 lượt công thức. Hai tầng dưới tạm bị lệch là bình thường.</p><div class="ctl"><button type="button" data-a="back">Lùi</button><button type="button" data-a="next" class="main">Xoay tiếp</button><button type="button" data-a="play">Tự chạy</button><button type="button" data-a="reset">Làm lại</button><button type="button" data-a="flip">Xem đáy</button></div></figure></div><p class="pn"><a href="#top">Lên đầu</a></p></section>
+<footer>Trong các hình, ô màu xám là phần chưa cần để ý ở bước đó.</footer>
+</main>
+<script>const COL={U:'y',D:'w',F:'g',B:'b',R:'o',L:'r'};
+const NORM={U:[0,1,0],D:[0,-1,0],F:[0,0,1],B:[0,0,-1],R:[1,0,0],L:[-1,0,0]};
+const AX={R:[0,1,-1],L:[0,-1,1],U:[1,1,-1],D:[1,-1,1],F:[2,1,-1],B:[2,-1,1]};
+function solved(){const s=[];for(const f in NORM){const n=NORM[f],a=n.findIndex(v=>v),o=[0,1,2].filter(i=>i!==a);
+for(const i of[-1,0,1])for(const j of[-1,0,1]){const p=[0,0,0];p[a]=n[a];p[o[0]]=i;p[o[1]]=j;s.push({p,n:n.slice(),c:COL[f],h:p.slice()})}}return s}
+function rot(v,a,d){const r=v.slice(),i=(a+1)%3,j=(a+2)%3;r[i]=-d*v[j];r[j]=d*v[i];return r}
+function turn(s,m){const[a,side,d]=AX[m[0]],times=m[1]==='2'?2:1,dir=m[1]==="'"?-d:d;
+for(let t=0;t<times;t++)s=s.map(k=>k.p[a]===side?{p:rot(k.p,a,dir),n:rot(k.n,a,dir),c:k.c,h:k.h}:k);return s}
+const run=(s,alg)=>alg.split(' ').filter(Boolean).reduce(turn,s);
+const inv=alg=>alg.split(' ').filter(Boolean).reverse().map(m=>m[1]==='2'?m:m[1]?m[0]:m+"'").join(' ');
+
+const HEX={y:'#ffd500',w:'#ffffff',g:'#00a65a',b:'#1666d8',o:'#ff7a00',r:'#d7263d',x:'#6b7080'};
+const center=h=>h.filter(v=>v===0).length===2;
+const SHOW={all:()=>1,s1:k=>center(k.h)||(k.h[1]===-1&&k.h.filter(v=>v===0).length===1),s2:k=>center(k.h)||k.h[1]===-1,
+s3:k=>center(k.h)||k.h[1]<1,s4:k=>k.h[1]<1||center(k.h)||(k.c==='y'&&k.h.filter(v=>v===0).length===1),
+s5:k=>k.h[1]<1||k.h.filter(v=>v===0).length>0||k.c==='y',s7:()=>1};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FACE=[[[0,0,1],''],[[0,0,-1],'rotateY(180deg)'],[[1,0,0],'rotateY(90deg)'],[[-1,0,0],'rotateY(-90deg)'],[[0,1,0],'rotateX(90deg)'],[[0,-1,0],'rotateX(-90deg)']];
+const lazy=new IntersectionObserver(v=>v.forEach(x=>x.target.show(x.isIntersecting)),{rootMargin:'150px'});
+function Cube(box,show){
+box.innerHTML='<div class="stage" role="img" aria-label="Khối Rubik 3D, kéo để xoay góc nhìn"><div class="body3d"></div></div>';
+const stage=box.firstChild,body=stage.firstChild,els=[];let state=solved(),yaw=-40,pitch=-30,raf=0,pending=null,built=false;
+const build=()=>{built=true;for(const x of[-1,0,1])for(const y of[-1,0,1])for(const z of[-1,0,1])for(const[n,r]of FACE){
+const e=document.createElement('div');e.className='f';e.innerHTML='<i></i>';
+e.base=`translate3d(calc(var(--u)*${x}),calc(var(--u)*${-y}),calc(var(--u)*${z})) ${r} translateZ(calc(var(--u)*.5))`;
+e.pos=[x,y,z];e.n=n;e.dataset.k=e.pos+'|'+n;e.inner=[x,y,z].reduce((t,v,i)=>t+v*n[i],0)!==1;e.hidden=e.inner;body.appendChild(e);els.push(e)}paint()};
+const view=()=>body.style.transform=`rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+const paint=()=>{const m=new Map(state.map(k=>[k.p+'|'+k.n,k]));for(const e of els){const k=m.get(e.pos+'|'+e.n);
+e.style.transform=e.base;e.firstChild.style.background=k?HEX[SHOW[show](k)?k.c:'x']:'transparent'}};
+let lit=false,turned=false;
+function goal(test,under){if(!test){if(!lit)return;lit=false;stage.classList.remove('done');if(turned){turned=false;pitch=-30;yaw=-40;view()}return}
+lit=true;stage.classList.add('done');for(const e of els)e.classList.toggle('lit',!e.inner&&test(e.pos,e.n));
+if(under){turned=true;body.classList.add('smooth');pitch=35;yaw=-40;view();setTimeout(()=>body.classList.remove('smooth'),600)}}
+const finish=()=>{if(!pending)return;cancelAnimationFrame(raf);const p=pending;pending=null;state=p.to;paint();els.forEach(e=>{if(e.inner)e.hidden=true});p.done&&p.done()};
+function move(mv,done,ms=420){finish();goal(null);const[a,side,d]=AX[mv[0]],two=mv[1]==='2',deg=90*(mv[1]==="'"?-d:d)*(two?2:1)*(a===1?1:-1);
+pending={to:turn(state,mv),done};if(calm){finish();return}
+els.forEach(e=>{if(e.inner&&e.n[a]&&(e.pos[a]===side||e.pos[a]===0))e.hidden=false});
+const layer=els.filter(e=>e.pos[a]===side),axis='XYZ'[a],t0=performance.now(),dur=two?ms*1.6:ms;
+const tick=t=>{const q=Math.max(0,Math.min(1,(t-t0)/dur)),k=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
+for(const e of layer)e.style.transform=`rotate${axis}(${deg*k}deg) ${e.base}`;
+if(q<1)raf=requestAnimationFrame(tick);else finish()};raf=requestAnimationFrame(tick)}
+let last=null,drag=0;
+stage.addEventListener('pointerdown',e=>{last=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!last)return;yaw+=(e.clientX-last[0])*.6;pitch=Math.max(-80,Math.min(80,pitch-(e.clientY-last[1])*.6));last=[e.clientX,e.clientY];if(!drag)drag=requestAnimationFrame(()=>{drag=0;view()})});
+stage.addEventListener('pointerup',()=>last=null);stage.addEventListener('pointercancel',()=>last=null);
+stage.show=on=>{if(on&&!built)build();body.hidden=!on;if(!on)finish()};view();lazy.observe(stage);
+return{move,goal,set(st){goal(null);cancelAnimationFrame(raf);pending=null;els.forEach(e=>{if(e.inner)e.hidden=true});state=st;paint()},
+flip(){body.classList.add('smooth');pitch=pitch<0?35:-30;yaw=-40;view();setTimeout(()=>body.classList.remove('smooth'),600)},
+home(){yaw=-40;pitch=-30;view()}}}
+function icon(mv){const f=mv[0],P=(x,y,z)=>[x*20+(1.5-z)*11,-y*20-(1.5-z)*11];
+const str=a=>a.map(p=>P(...p).map(n=>n.toFixed(1))).join(' ');
+const[ax,side]=AX[f];let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-39 -68 110 108" aria-hidden="true">';
+for(const[n,a,b]of[[1,0,2],[0,2,1],[2,0,1]])for(const i of[-1,0,1])for(const j of[-1,0,1]){const p=[0,0,0];p[n]=n===2||n===1||n===0?1:0;p[a]=i;p[b]=j;
+const q=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([u,v])=>{const c=p.slice();c[n]=1.5;c[a]+=u;c[b]+=v;return c});
+o+=`<polygon points="${str(q)}" fill="${(p[ax]===side?['#ffc400','#ffda55','#d9a200']:['#9aa0b2','#bcc1cf','#757b8e'])[n===2?0:n===1?1:2]}"/>`}
+let pts={R:[[1,-1.25,1.5],[1,1.25,1.5]],L:[[-1,1.25,1.5],[-1,-1.25,1.5]],U:[[1.25,1,1.5],[-1.25,1,1.5]],D:[[-1.25,-1,1.5],[1.25,-1,1.5]]}[f];
+if(f==='F')pts=Array.from({length:19},(_,k)=>{const t=(160-k*15)*Math.PI/180;return[Math.cos(t),Math.sin(t),1.5]});
+if(mv[1]==="'")pts=pts.slice().reverse();
+const q=pts.map(p=>P(...p)),e=q[q.length-1],d=q[q.length-2],g=Math.atan2(e[1]-d[1],e[0]-d[0]);
+const head=[[11,0],[-5,-10],[-5,10]].map(([x,y])=>[e[0]+x*Math.cos(g)-y*Math.sin(g),e[1]+x*Math.sin(g)+y*Math.cos(g)].map(n=>n.toFixed(1))).join(' ');
+const line=q.map(p=>p.map(n=>n.toFixed(1))).join(' ');
+o+=`<polyline points="${line}" fill="none" stroke="#d7263d" stroke-width="8" stroke-linecap="round"/><polygon points="${head}" fill="#d7263d"/>`;
+return o+'</svg>'}
+const cache={},tile=x=>`<b>${x}</b><img alt="" width="54" height="53" src="${cache[x]||(cache[x]='data:image/svg+xml,'+encodeURIComponent(icon(x)))}">${x[1]==='2'?'<em>×2</em>':''}`;
+document.querySelectorAll('#keys button[data-m]').forEach(b=>{b.innerHTML=tile(b.dataset.m)});
+const edge=p=>p.filter(v=>v===0).length===1,corner=p=>p.every(v=>v!==0);
+// mục tiêu của từng bước: [ô nào được viền sáng, có lật xem đáy không, lời báo]
+const GOAL={
+b1:[(p,n)=>(p[1]===-1&&(edge(p)||center(p)))||(center(p)&&n[1]===0),true,'Chữ thập trắng đã xong (ô viền sáng).'],
+b2:[p=>p[1]===-1,true,'Xong nguyên tầng đáy (ô viền sáng).'],
+b3:[p=>p[1]<1,false,'Hai tầng dưới đã hoàn chỉnh (ô viền sáng).'],
+b4:[(p,n)=>n[1]===1&&(edge(p)||center(p)),false,'Đã có chữ thập vàng (ô viền sáng).'],
+b5:[p=>p[1]===1&&edge(p),false,'4 cạnh vàng đã khớp màu (ô viền sáng).'],
+b6:[p=>p[1]===1&&corner(p),false,'4 góc vàng đã đúng chỗ (ô viền sáng).']};
+function aimImg(id){const flip=id==='b1'||id==='b2';
+const lit={b1:GOAL.b1[0],b2:p=>p[1]===-1||center(p),b3:p=>p[1]<1||center(p),b4:(p,n)=>p[1]<1||center(p)||(n[1]===1&&edge(p)),
+b5:p=>p[1]<1||center(p)||edge(p)}[id]||(()=>true);
+let st=id==='b6'?run(solved(),inv("R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'")):solved();
+const P=(x,y,z)=>[x*20+(1.5-z)*11,-y*20-(1.5-z)*11].map(v=>v.toFixed(1));
+let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-39 -68 110 108">';
+for(const k of st){const p=flip?[k.p[0],-k.p[1],-k.p[2]]:k.p,n=flip?[k.n[0],-k.n[1],-k.n[2]]:k.n,a=n.findIndex(v=>v);if(n[a]!==1)continue;
+const[u,v]=[0,1,2].filter(i=>i!==a);
+const q=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([d,e])=>{const c=p.slice();c[a]=1.5;c[u]+=d;c[v]+=e;return P(...c)}).join(' ');
+o+=`<polygon points="${q}" fill="${lit(k.p,k.n)?HEX[k.c]:'#8b91a3'}" stroke="#3d4254" stroke-width="1.5" stroke-linejoin="round"/>`}
+return'data:image/svg+xml,'+encodeURIComponent(o+'</svg>')}
+document.querySelectorAll('img[data-aim]').forEach(e=>e.src=aimImg(e.dataset.aim));
+const SAY={R:'Lớp phải: đẩy lên','R\'':'Lớp phải: kéo xuống',L:'Lớp trái: kéo xuống','L\'':'Lớp trái: đẩy lên',
+U:'Tầng trên: mặt trước chạy sang trái','U\'':'Tầng trên: mặt trước chạy sang phải',U2:'Tầng trên: xoay 2 lần',
+D:'Tầng đáy: mặt trước chạy sang phải','D\'':'Tầng đáy: mặt trước chạy sang trái',
+F:'Mặt trước: xoay theo chiều kim đồng hồ','F\'':'Mặt trước: xoay ngược chiều kim đồng hồ',F2:'Mặt trước: xoay 2 lần'};
+document.querySelectorAll('.player[data-alg]').forEach(el=>{
+const m=el.dataset.alg.split(' '),start=el.dataset.from?solved():run(solved(),inv(el.dataset.alg));let i=0,playing=false,wait=0;
+const $=q=>el.querySelector(q),cube=Cube($('.cube'),el.dataset.show);cube.set(start);
+const win=GOAL[el.closest('section').id];
+const celebrate=()=>{if(!win||i<m.length)return;cube.goal(win[0],win[1]);$('.say').textContent='✔ '+win[2]};
+$('.moves').innerHTML=m.map(x=>`<span>${tile(x)}</span>`).join('');
+let at0=0;const groups=(el.dataset.groups||'').split(';').filter(Boolean).map(t=>{const[n,name,u]=t.split('|'),g={start:at0,len:+n,name,unit:+u};at0+=g.len;return g});
+const grouped=()=>{const g=groups.find(g=>i<g.start+g.len)||groups[groups.length-1],unit=g.unit,off=i-g.start,done=i>=m.length,pos=done?unit:off%unit;
+$('.moves').innerHTML=m.slice(g.start,g.start+unit).map((x,j)=>`<span class="${j<pos?'done':j===pos?'now':''}">${tile(x)}</span>`).join('');
+$('.phase').textContent=g.name+(g.len>unit?` · lần ${Math.floor(off/unit)+1}/${g.len/unit}`:'');
+$('.say').textContent=done?'Xong, khối đã giải!':`${m[i]} · ${SAY[m[i]]}`;
+if(el.dataset.shape)return shapeBox(pos,done);
+const up=at(i).some(k=>k.p+''==='1,1,1'&&k.n+''==='0,1,0'&&k.c==='y');
+let ok=false,text;
+if(done){ok=true;text='✔ Giải xong cả khối!'}
+else if(unit===1){ok=true;text=g===groups[groups.length-1]?'✔ Hết góc lỗi. Xoay U cho màu hông khớp tâm.':'✔ Ô khoanh đỏ đã VÀNG. Dừng công thức, chỉ xoay U để đưa góc lỗi khác vào ô đó.'}
+else if(pos)text='… Làm cho hết 4 lượt rồi mới nhìn ô khoanh đỏ.';
+else if(!up)text='✘ Ô khoanh đỏ CHƯA vàng. Làm 4 lượt dưới đây.';
+else{ok=true;text='✔ Đã vàng.'}
+$('.check').textContent=text;$('.check').classList.toggle('ok',ok)};
+const shapeBox=(pos,done)=>{const box=$('.check'),mid=pos&&!done;
+box.classList.toggle('ok',!mid&&i>0);if(mid)return;
+const st=at(i),on=[1,3,4,5,7].filter(k=>st.some(q=>q.p+''===[k%3-1,1,Math.floor(k/3)-1]+''&&q.n+''==='0,1,0'&&q.c==='y'));
+const name={1:'Dấu chấm',3:on.includes(3)&&on.includes(5)||on.includes(1)&&on.includes(7)?'Đường thẳng':'Chữ L',5:'Dấu cộng, xong!'}[on.length];
+box.innerHTML=`<span class="top">${Array.from({length:9},(_,k)=>`<i class="${on.includes(k)?'on':''}"></i>`).join('')}</span><span>${i?'Bây giờ là':'Bắt đầu từ'}: ${name}</span>`};
+const label=()=>{if(groups.length)return grouped();$('.moves').querySelectorAll('span').forEach((s,j)=>s.className=j<i?'done':j===i?'now':'');
+$('.say').textContent=i<m.length?`Lượt ${i+1}/${m.length}: ${m[i]} · ${SAY[m[i]]}`:'Xong công thức!'};
+const at=n=>run(start,m.slice(0,n).join(' '));
+const stop=()=>{playing=false;clearTimeout(wait);$('[data-a=play]').textContent='Tự chạy'};
+const next=done=>{if(i>=m.length)return;cube.set(at(i));i++;label();cube.move(m[i-1],()=>{celebrate();done&&done()})};
+const loop=()=>{if(!playing)return;if(i>=m.length)return stop();next(()=>{wait=setTimeout(loop,$('.check.ok')?2200:250)})};
+new IntersectionObserver(v=>{if(!v[v.length-1].isIntersecting&&playing){stop();i=0;cube.set(start);label()}}).observe(el);
+el.addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
+if(a==='flip')return cube.flip();
+if(a==='play'){if(playing)return stop();if(i===m.length){i=0;cube.set(start);label()}playing=true;e.target.textContent='Dừng';return loop()}
+stop();if(a==='next')next();
+else if(a==='back'){if(!i)return;const x=m[i-1];cube.set(at(i));i--;label();cube.move(x[1]==='2'?x:x[1]?x[0]:x+"'")}
+else{i=0;cube.set(start);cube.home();label()}});label()});
+const free=Cube(document.getElementById('freecube'),'all'),say=document.getElementById('freesay');
+document.getElementById('keys').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(m){say.textContent=m+' · '+SAY[m];free.move(m)}
+else if(e.target.id==='freereset'){free.set(solved());free.home();say.textContent='Đã đưa về như mới.'}});
+const hero=Cube(document.getElementById('herocube'),'all');
+if(!calm){let seen=true,queue=[];new IntersectionObserver(v=>seen=v[0].isIntersecting).observe(document.getElementById('herocube'));
+const spin=()=>{if(!seen||document.hidden)return setTimeout(spin,600);
+if(!queue.length){const mix=Array.from({length:9},()=>'RLUDF'[Math.random()*5|0]+(Math.random()<.5?"'":''));queue=mix.concat(inv(mix.join(' ')).split(' '))}
+const m=queue.shift();hero.move(m,()=>setTimeout(spin,queue.length%18?90:1400),330)};setTimeout(spin,900)}
+const secs=[...document.querySelectorAll('section')],bar=document.getElementById('bar'),links=[...document.querySelectorAll('nav a')];let cur=null;
+const onScroll=()=>{const h=document.documentElement;bar.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`;
+let id='top';secs.forEach(x=>{if(x.getBoundingClientRect().top<160)id=x.id});
+if(id!==cur){cur=id;links.forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('on',on);if(on){const w=a.parentNode;w.scrollTo({left:a.offsetLeft-w.clientWidth/2+a.offsetWidth/2,behavior:calm?'auto':'smooth'})}})}};
+let busy=false;addEventListener('scroll',()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;onScroll()})},{passive:true});onScroll();
+</script>
+
+</body></html>
